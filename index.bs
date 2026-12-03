@@ -51,6 +51,7 @@ urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
     type: dfn; for: PaintTimingMixin; url: #painttimingmixin-paint-timing-info; text: paint timing info;
     type: dfn; for: paint timing info; text: rendering update end time;
     type: dfn; url: #paint-timing-eligible; text: paint-timing eligible;
+    type: dfn; url: #queue-a-paint-timed-performanceentry; text: queue a paint-timed PerformanceEntry;
 urlPrefix: https://html.spec.whatwg.org/multipage/; spec: HTML;
     type: dfn; url: #event-loop; text: event loop;
     type: dfn; url: #event-loop-processing-model; text: event loop processing model;
@@ -540,7 +541,7 @@ Report Long Animation Frames {#loaf-processing-model}
         1. Let |frameDuration| be the [=duration=] between the [=relative high resolution time=] given |timingInfo|'s [=frame timing info/start time=] and |global|,
             and |safeTaskEndTime|.
 
-        1. If |frameDuration| is equal or greater than 50 milliseconds, then [=queue a long animation frame entry=] given |document|, |timingInfo|, and a new [=/paint timing info=].
+        1. If |frameDuration| is equal or greater than 50 milliseconds, then [=queue a long animation frame entry=] given |document|, |timingInfo|, and null.
 
         Note: even though there was no actual visual update, we mark a [=long animation frame=] here because it would be blocking in a scenario where it coincided with an unrelated visual update.
 </div>
@@ -585,11 +586,11 @@ Report Long Animation Frames {#loaf-processing-model}
     1. If |root|'s [=Document/browsing context=] is not [=paint-timing eligible=], then:
         1. Set |root|'s [=current frame timing info=] to null.
         1. Set |timingInfo|'s [=frame timing info/end time=] to the [=unsafe shared current time=].
-        1. [=Queue a long animation frame entry=] given |root|, |timingInfo|, and a new [=/paint timing info=].
+        1. [=Queue a long animation frame entry=] given |root|, |timingInfo|, and null.
 </div>
 
 <div algorithm="Queue frame timing">
-    To <dfn export>queue a long animation frame entry</dfn> given a {{Document}} |document|, a [=frame timing info=] |timingInfo|, and a [=/paint timing info=] |paintTimingInfo|:
+    To <dfn export>queue a long animation frame entry</dfn> given a {{Document}} |document|, a [=frame timing info=] |timingInfo|, and null or a [=/paint timing info=] |paintTimingInfo|:
     1. [=Assert=]: |timingInfo|'s [=frame timing info/style and layout stack=] [=list/is empty=].
     1. Let |entryWindow| be |document|'s [=relevant global object=].
     1. Let |scripts| be a new [=/list=].
@@ -617,10 +618,13 @@ Report Long Animation Frames {#loaf-processing-model}
             :: {{ScriptWindowAttribution/other}}.
 
         1. [=list/Append=] |scriptEntry| to |scripts|.
-    1. [=queue a PerformanceEntry|Queue=] a new {{PerformanceLongAnimationFrameTiming}} in |document|'s [=relevant realm=],
+    1. Let |entry| be a new {{PerformanceLongAnimationFrameTiming}} in |document|'s [=relevant realm=],
         whose [=PerformanceLongAnimationFrameTiming/timing info=] is |timingInfo|,
-        whose [=PerformanceLongAnimationFrameTiming/script entries=] is the result of [=create a frozen array|creating a frozen array=] from |scripts|,
-        and whose [=PaintTimingMixin/paint timing info=] is |paintTimingInfo|.
+        and whose [=PerformanceLongAnimationFrameTiming/script entries=] is the result of [=create a frozen array|creating a frozen array=] from |scripts|.
+    1. If |paintTimingInfo| is not null, then [=queue a paint-timed PerformanceEntry=] given |entry|.
+    1. Otherwise:
+        1. Set |entry|'s [=PaintTimingMixin/paint timing info=] to a new [=/paint timing info=] whose [=paint timing info/rendering update end time=] is 0.
+        1. [=queue a PerformanceEntry|Queue=] |entry|.
 </div>
 
 ### Long Script Monitoring ### {#long-script-monitoring}
