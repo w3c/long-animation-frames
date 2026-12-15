@@ -39,6 +39,8 @@ urlPrefix: https://w3c.github.io/performance-timeline/; spec: PERFORMANCE-TIMELI
     type: dfn; url: #dfn-maxbuffersize; text: maxBufferSize;
     type: dfn; url: #dfn-availablefromtimeline; text: availableFromTimeline;
     type: dfn; url: #dfn-should-add-entry; text: should add entry;
+urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
+    type: attribute; for: PaintTimingMixin; url: #dom-painttimingmixin-rendertime; text: renderTime;
 urlPrefix: https://w3c.github.io/hr-time/; spec: HR-TIME-2;
     type: typedef; url: #idl-def-domhighrestimestamp; text: DOMHighResTimeStamp;
     type: interface; url: #dfn-performance; text: Performance;
@@ -623,9 +625,9 @@ Report Long Animation Frames {#loaf-processing-model}
         whose [=PerformanceLongAnimationFrameTiming/timing info=] is |timingInfo|,
         and whose [=PerformanceLongAnimationFrameTiming/script entries=] is the result of [=create a frozen array|creating a frozen array=] from |scripts|.
     1. If |paintTimingInfo| is not null, then [=queue a paint-timed PerformanceEntry=] given |entry|.
-    1. Otherwise:
-        1. Set |entry|'s [=PaintTimingMixin/paint timing info=] to a new [=/paint timing info=] whose [=paint timing info/rendering update end time=] is 0.
-        1. [=queue a PerformanceEntry|Queue=] |entry|.
+    1. Otherwise, [=queue a PerformanceEntry|queue=] |entry|.
+
+        Note: When no rendering update occurred (|paintTimingInfo| is null), |entry|'s [=PaintTimingMixin/paint timing info=] remains null, so {{PaintTimingMixin/paintTime}} and {{PaintTimingMixin/renderTime}} return 0, {{PaintTimingMixin/presentationTime}} returns null, and {{PerformanceEntry/duration}} ends at |timingInfo|'s [=frame timing info/end time=].
 </div>
 
 ### Long Script Monitoring ### {#long-script-monitoring}
