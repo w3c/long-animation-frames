@@ -950,6 +950,7 @@ the source of the long task. There is a 50ms threshold for long tasks. Timestamp
 according to [[HR-TIME]], with a resolution that depends on the [=environment settings object/cross-origin isolated capability=].
 Style and layout durations are sums of many short periods, so they are computed only from coarsened times (see [=accumulate style and layout time=]),
 which ensures that summing them up doesn't expose timing information at a higher resolution than the timestamps.
+For frames that include a rendering update, {{PerformanceLongAnimationFrameTiming}} also exposes {{PaintTimingMixin/paintTime}}, {{PaintTimingMixin/presentationTime}}, and {{PaintTimingMixin/renderTime}} via {{PaintTimingMixin}}, populated by [[PAINT-TIMING]]'s [=mark paint timing=] algorithm; see [[PAINT-TIMING#sec-security]] for the coarsening, delayed-delivery, and platform-timing considerations covering those timestamps.
 Together this provides adequate protection against cross-origin leaks.
 
 The Long Animation Frames API provides timing information about the duration and type of tasks executed by the user,
