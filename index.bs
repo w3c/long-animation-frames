@@ -38,6 +38,7 @@ urlPrefix: https://w3c.github.io/performance-timeline/; spec: PERFORMANCE-TIMELI
         text: supportedEntryTypes; url: #supportedentrytypes-attribute;
     type: dfn; url: #dfn-maxbuffersize; text: maxBufferSize;
     type: dfn; url: #dfn-availablefromtimeline; text: availableFromTimeline;
+urlPrefix: https://w3c.github.io/timing-entrytypes-registry/; spec: TIMING-ENTRYTYPES-REGISTRY;
     type: dfn; url: #dfn-should-add-entry; text: should add entry;
 urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
     type: attribute; for: PaintTimingMixin; url: #dom-painttimingmixin-rendertime; text: renderTime;
