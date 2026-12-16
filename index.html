@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://w3c.github.io/long-animation-frames/" rel="canonical">
-  <meta content="b6df36648ab43ff6d5c28c8391aca4f51d4c5867" name="revision">
+  <meta content="722fee0361c59d6e6f02e47710cad79ca7d06366" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>
@@ -785,7 +785,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">Long Animation Frames API</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-15">15 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-16">16 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -1140,7 +1140,7 @@ The <code class="idl"><a data-link-type="idl" href="#dom-performancescripttiming
     <li data-md>
      <p><a data-link-type="dfn" href="https://w3c.github.io/performance-timeline/#dfn-availablefromtimeline" id="ref-for-dfn-availablefromtimeline">availableFromTimeline</a>: true.</p>
     <li data-md>
-     <p>To <a data-link-type="dfn" href="https://w3c.github.io/performance-timeline/#dfn-should-add-entry" id="ref-for-dfn-should-add-entry">should add entry</a> given a <code class="idl"><a data-link-type="idl" href="#performancelonganimationframetiming" id="ref-for-performancelonganimationframetiming⑤">PerformanceLongAnimationFrameTiming</a></code> <var>entry</var>: return true.</p>
+     <p>To <a data-link-type="dfn" href="https://w3c.github.io/timing-entrytypes-registry/#dfn-should-add-entry" id="ref-for-dfn-should-add-entry">should add entry</a> given a <code class="idl"><a data-link-type="idl" href="#performancelonganimationframetiming" id="ref-for-performancelonganimationframetiming⑤">PerformanceLongAnimationFrameTiming</a></code> <var>entry</var>: return true.</p>
    </ul>
    <h3 class="heading settled" data-level="3.1" id="sec-frame-timing-info"><span class="secno">3.1. </span><span class="content">Frame Timing Info</span><a class="self-link" href="#sec-frame-timing-info"></a></h3>
    
@@ -2377,7 +2377,6 @@ and for callbacks or promises defined inside such scripts, <code class="idl"><a 
      <li><span class="dfn-paneled" id="08a90f22">entryType</span>
      <li><span class="dfn-paneled" id="aab34cf4">maxBufferSize</span>
      <li><span class="dfn-paneled" id="a9ea380f">queue a PerformanceEntry</span>
-     <li><span class="dfn-paneled" id="32427a91">should add entry</span>
      <li><span class="dfn-paneled" id="cc7c9b78">startTime</span>
      <li><span class="dfn-paneled" id="de4bb79b">supportedEntryTypes</span>
     </ul>
@@ -2385,6 +2384,11 @@ and for callbacks or promises defined inside such scripts, <code class="idl"><a 
     <a data-link-type="biblio">[RESIZE-OBSERVER-1]</a> defines the following terms:
     <ul>
      <li><span class="dfn-paneled" id="72646e78">ResizeObserver</span>
+    </ul>
+   <li>
+    <a data-link-type="biblio">[TIMING-ENTRYTYPES-REGISTRY]</a> defines the following terms:
+    <ul>
+     <li><span class="dfn-paneled" id="fbe3805d">should add entry</span>
     </ul>
    <li>
     <a data-link-type="biblio">[UIEVENTS]</a> defines the following terms:
@@ -2449,6 +2453,8 @@ and for callbacks or promises defined inside such scripts, <code class="idl"><a 
    <dd>Nicolas Pena Moreno. <a href="https://w3c.github.io/performance-timeline/"><cite>Performance Timeline</cite></a>. URL: <a href="https://w3c.github.io/performance-timeline/">https://w3c.github.io/performance-timeline/</a>
    <dt id="biblio-rfc2119">[RFC2119]
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
+   <dt id="biblio-timing-entrytypes-registry">[TIMING-ENTRYTYPES-REGISTRY]
+   <dd>Philippe Le Hegaret. <a href="https://w3c.github.io/timing-entrytypes-registry/"><cite>Timing Entry Names Registry</cite></a>. URL: <a href="https://w3c.github.io/timing-entrytypes-registry/">https://w3c.github.io/timing-entrytypes-registry/</a>
    <dt id="biblio-uievents">[UIEVENTS]
    <dd>Xiaoqian Wu. <a href="https://w3c.github.io/uievents/"><cite>UI Events</cite></a>. URL: <a href="https://w3c.github.io/uievents/">https://w3c.github.io/uievents/</a>
    <dt id="biblio-url">[URL]
@@ -2750,7 +2756,6 @@ let dfnPanelData = {
 "2d4a3f51": {"dfnID":"2d4a3f51","dfnText":"paintTime","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-painttimingmixin-painttime"},{"id":"ref-for-dom-painttimingmixin-painttime\u2460"},{"id":"ref-for-dom-painttimingmixin-painttime\u2461"},{"id":"ref-for-dom-painttimingmixin-painttime\u2462"},{"id":"ref-for-dom-painttimingmixin-painttime\u2463"}],"title":"2.1. PerformanceLongAnimationFrameTiming interface"},{"refs":[{"id":"ref-for-dom-painttimingmixin-painttime\u2464"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"},{"refs":[{"id":"ref-for-dom-painttimingmixin-painttime\u2465"}],"title":"5. Security & privacy considerations"}],"url":"https://w3c.github.io/paint-timing/#dom-painttimingmixin-painttime"},
 "2fd6e633": {"dfnID":"2fd6e633","dfnText":"muted errors","external":true,"refSections":[{"refs":[{"id":"ref-for-muted-errors"},{"id":"ref-for-muted-errors\u2460"},{"id":"ref-for-muted-errors\u2461"}],"title":"3.2.2. Long Script Monitoring"},{"refs":[{"id":"ref-for-muted-errors\u2462"}],"title":"4.1. Monkey-patches to the WebIDL standard"},{"refs":[{"id":"ref-for-muted-errors\u2463"},{"id":"ref-for-muted-errors\u2464"}],"title":"5.4. PerformanceScriptTiming and opaque scripts"}],"url":"https://html.spec.whatwg.org/multipage/#muted-errors"},
 "30717154": {"dfnID":"30717154","dfnText":"top-level traversable","external":true,"refSections":[{"refs":[{"id":"ref-for-nav-top"},{"id":"ref-for-nav-top\u2460"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#nav-top"},
-"32427a91": {"dfnID":"32427a91","dfnText":"should add entry","external":true,"refSections":[{"refs":[{"id":"ref-for-dfn-should-add-entry"}],"title":"3. Processing model"}],"url":"https://w3c.github.io/performance-timeline/#dfn-should-add-entry"},
 "3349d69f": {"dfnID":"3349d69f","dfnText":"associated Document","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-document-window"}],"title":"2.2. PerformanceScriptTiming interface"},{"refs":[{"id":"ref-for-concept-document-window\u2460"},{"id":"ref-for-concept-document-window\u2461"},{"id":"ref-for-concept-document-window\u2462"},{"id":"ref-for-concept-document-window\u2463"},{"id":"ref-for-concept-document-window\u2464"},{"id":"ref-for-concept-document-window\u2465"},{"id":"ref-for-concept-document-window\u2466"},{"id":"ref-for-concept-document-window\u2467"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"},{"refs":[{"id":"ref-for-concept-document-window\u2468"},{"id":"ref-for-concept-document-window\u2460\u24ea"},{"id":"ref-for-concept-document-window\u2460\u2460"}],"title":"3.2.2. Long Script Monitoring"}],"url":"https://html.spec.whatwg.org/multipage/nav-history-apis.html#concept-document-window"},
 "35972864": {"dfnID":"35972864","dfnText":"active document","external":true,"refSections":[{"refs":[{"id":"ref-for-nav-document"},{"id":"ref-for-nav-document\u2460"},{"id":"ref-for-nav-document\u2461"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#nav-document"},
 "3a711be7": {"dfnID":"3a711be7","dfnText":"scheme","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-url-scheme"},{"id":"ref-for-concept-url-scheme\u2460"},{"id":"ref-for-concept-url-scheme\u2461"},{"id":"ref-for-concept-url-scheme\u2462"}],"title":"3.2.2. Long Script Monitoring"},{"refs":[{"id":"ref-for-concept-url-scheme\u2463"},{"id":"ref-for-concept-url-scheme\u2464"}],"title":"4.1. Monkey-patches to the WebIDL standard"}],"url":"https://url.spec.whatwg.org/#concept-url-scheme"},
@@ -2904,6 +2909,7 @@ let dfnPanelData = {
 "f1eccc95": {"dfnID":"f1eccc95","dfnText":"settings object (for script)","external":true,"refSections":[{"refs":[{"id":"ref-for-settings-object"},{"id":"ref-for-settings-object\u2460"},{"id":"ref-for-settings-object\u2461"},{"id":"ref-for-settings-object\u2462"}],"title":"3.2.2. Long Script Monitoring"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#settings-object"},
 "f4531911": {"dfnID":"f4531911","dfnText":"Default","external":true,"refSections":[{"refs":[{"id":"ref-for-Default"}],"title":"2.1. PerformanceLongAnimationFrameTiming interface"},{"refs":[{"id":"ref-for-Default\u2460"}],"title":"2.2. PerformanceScriptTiming interface"}],"url":"https://webidl.spec.whatwg.org/#Default"},
 "fabd3046": {"dfnID":"fabd3046","dfnText":"duration","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-performanceentry-duration"}],"title":"2.1. PerformanceLongAnimationFrameTiming interface"},{"refs":[{"id":"ref-for-dom-performanceentry-duration\u2460"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"}],"url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-duration"},
+"fbe3805d": {"dfnID":"fbe3805d","dfnText":"should add entry","external":true,"refSections":[{"refs":[{"id":"ref-for-dfn-should-add-entry"}],"title":"3. Processing model"}],"url":"https://w3c.github.io/timing-entrytypes-registry/#dfn-should-add-entry"},
 "fca74142": {"dfnID":"fca74142","dfnText":"pop","external":true,"refSections":[{"refs":[{"id":"ref-for-stack-pop"}],"title":"3.2.2. Long Script Monitoring"},{"refs":[{"id":"ref-for-stack-pop\u2460"}],"title":"3.2.3. Style and Layout Monitoring"}],"url":"https://infra.spec.whatwg.org/#stack-pop"},
 "fd52200f": {"dfnID":"fd52200f","dfnText":"container size query","external":true,"refSections":[{"refs":[{"id":"ref-for-container-size-query"}],"title":"3.2.3. Style and Layout Monitoring"}],"url":"https://drafts.csswg.org/css-conditional-5/#container-size-query"},
 "fea00979": {"dfnID":"fea00979","dfnText":"paint-timing eligible","external":true,"refSections":[{"refs":[{"id":"ref-for-paint-timing-eligible"}],"title":"3.2.1. Long Animation Frame Monitoring {#loaf-monitoring}"}],"url":"https://w3c.github.io/paint-timing/#paint-timing-eligible"},
@@ -3477,12 +3483,12 @@ let refsData = {
 "https://w3c.github.io/performance-timeline/#dfn-availablefromtimeline": {"displayText":"availableFromTimeline","export":true,"for_":[],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"availablefromtimeline","type":"dfn","url":"https://w3c.github.io/performance-timeline/#dfn-availablefromtimeline"},
 "https://w3c.github.io/performance-timeline/#dfn-maxbuffersize": {"displayText":"maxBufferSize","export":true,"for_":[],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"maxbuffersize","type":"dfn","url":"https://w3c.github.io/performance-timeline/#dfn-maxbuffersize"},
 "https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry": {"displayText":"queue a PerformanceEntry","export":true,"for_":[],"level":"1","normative":true,"shortname":"performance-timeline","spec":"performance-timeline","status":"current","text":"queue a performanceentry","type":"dfn","url":"https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry"},
-"https://w3c.github.io/performance-timeline/#dfn-should-add-entry": {"displayText":"should add entry","export":true,"for_":[],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"should add entry","type":"dfn","url":"https://w3c.github.io/performance-timeline/#dfn-should-add-entry"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-duration": {"displayText":"duration","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"duration","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-duration"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-entrytype": {"displayText":"entryType","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"entryType","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-entrytype"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-starttime": {"displayText":"startTime","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"startTime","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-starttime"},
 "https://w3c.github.io/performance-timeline/#supportedentrytypes-attribute": {"displayText":"supportedEntryTypes","export":true,"for_":["PerformanceObserver"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"supportedEntryTypes","type":"attribute","url":"https://w3c.github.io/performance-timeline/#supportedentrytypes-attribute"},
 "https://w3c.github.io/performance-timeline/#the-performanceentry-interface": {"displayText":"PerformanceEntry","export":true,"for_":[],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"PerformanceEntry","type":"interface","url":"https://w3c.github.io/performance-timeline/#the-performanceentry-interface"},
+"https://w3c.github.io/timing-entrytypes-registry/#dfn-should-add-entry": {"displayText":"should add entry","export":true,"for_":[],"level":"","normative":true,"shortname":"timing-entrytypes-registry","spec":"timing-entrytypes-registry","status":"anchor-block","text":"should add entry","type":"dfn","url":"https://w3c.github.io/timing-entrytypes-registry/#dfn-should-add-entry"},
 "https://w3c.github.io/uievents/#uievent": {"displayText":"UIEvent","export":true,"for_":[],"level":"1","normative":true,"shortname":"uievents","spec":"uievents","status":"current","text":"UIEvent","type":"interface","url":"https://w3c.github.io/uievents/#uievent"},
 "https://webidl.spec.whatwg.org/#Default": {"displayText":"Default","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"Default","type":"extended-attribute","url":"https://webidl.spec.whatwg.org/#Default"},
 "https://webidl.spec.whatwg.org/#Exposed": {"displayText":"Exposed","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"Exposed","type":"extended-attribute","url":"https://webidl.spec.whatwg.org/#Exposed"},
