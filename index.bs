@@ -50,6 +50,7 @@ urlPrefix: https://w3c.github.io/hr-time/; spec: HR-TIME-2;
     type: dfn; text: current high resolution time; url: #dfn-current-high-resolution-time;
 urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
     type: dfn; url: #paint-timing-eligible; text: paint-timing eligible;
+    type: dfn; url: #flush-paint-timings; text: flush paint timings;
 urlPrefix: https://html.spec.whatwg.org/multipage/; spec: HTML;
     type: dfn; url: #event-loop; text: event loop;
     type: dfn; url: #event-loop-processing-model; text: event loop processing model;
@@ -448,6 +449,8 @@ A <dfn>style and layout period</dfn> is a [=struct=]. It has the following [=str
 
 A {{Document}} has a null or [=frame timing info=] <dfn export>current frame timing info</dfn>, initially null.
 
+A {{Document}} has a <dfn>pending long animation frame entries</dfn>, which is a [=/list=] of {{PerformanceLongAnimationFrameTiming}} objects, initially empty.
+
 A [=classic script=] has a [=/URL=]-or-null <dfn for="classic script">original source URL</dfn>, initially null.
 
 A [=/script=] |script|'s <dfn for="script">exposed source URL</dfn> is |script|'s [=classic script/original source URL=] if |script| is a [=classic script=] whose [=classic script/original source URL=] is not null; otherwise |script|'s [=script/base URL=].
@@ -625,10 +628,32 @@ Report Long Animation Frames {#loaf-processing-model}
     1. Let |entry| be a new {{PerformanceLongAnimationFrameTiming}} in |document|'s [=relevant realm=],
         whose [=PerformanceLongAnimationFrameTiming/timing info=] is |timingInfo|,
         and whose [=PerformanceLongAnimationFrameTiming/script entries=] is the result of [=create a frozen array|creating a frozen array=] from |scripts|.
-    1. If |paintTimingInfo| is not null, then [=queue a paint-timed PerformanceEntry=] given |entry|.
-    1. Otherwise, [=queue a PerformanceEntry|queue=] |entry|.
+    1. Let |pending| be |document|'s [=pending long animation frame entries=].
+    1. If |paintTimingInfo| is not null, then:
+        1. [=list/Append=] |entry| to |pending|.
+        1. [=Queue a paint-timed PerformanceEntry=] given |entry|.
+    1. Otherwise, if |pending| [=list/is empty=], then [=queue a PerformanceEntry|queue=] |entry|.
+    1. Otherwise, [=list/append=] |entry| to |pending|.
 
-        Note: When no rendering update occurred (|paintTimingInfo| is null), |entry|'s [=PaintTimingMixin/paint timing info=] remains null, so {{PaintTimingMixin/paintTime}} and {{PaintTimingMixin/renderTime}} return 0, {{PaintTimingMixin/presentationTime}} returns null, and {{PerformanceEntry/duration}} ends at |timingInfo|'s [=frame timing info/end time=].
+        Note: When no rendering update occurred (|paintTimingInfo| is null), |entry|'s [=PaintTimingMixin/paint timing info=] remains null, so {{PaintTimingMixin/paintTime}} and {{PaintTimingMixin/renderTime}} return 0, {{PaintTimingMixin/presentationTime}} returns null, and {{PerformanceEntry/duration}} ends at |timingInfo|'s [=frame timing info/end time=]. Non-rendering entries are queued immediately unless an earlier painted entry is still awaiting presentation, in which case they wait in [=pending long animation frame entries=] to preserve FIFO order.
+</div>
+
+<div algorithm="Flush frame timing">
+    To <dfn export>flush long animation frame entries</dfn> given a {{Document}} |document| and a [=/list=] of {{PerformanceLongAnimationFrameTiming}} objects |entries|:
+
+    Note: This is called from [[PAINT-TIMING]]'s [=flush paint timings=] algorithm.
+
+    1. Let |pending| be |document|'s [=pending long animation frame entries=].
+    1. [=list/For each=] |entry| of |entries|:
+        1. [=Assert=]: |pending| is not [=list/empty=] and |pending|[0] is |entry|.
+        1. [=list/Remove=] |entry| from |pending|.
+        1. [=queue a PerformanceEntry|Queue=] |entry|.
+    1. While |pending| is not [=list/empty=] and |pending|[0]'s [=PaintTimingMixin/paint timing info=] is null:
+        1. Let |entry| be |pending|[0].
+        1. [=list/Remove=] |entry| from |pending|.
+        1. [=queue a PerformanceEntry|Queue=] |entry|.
+
+    Note: The first loop queues the newly flushed painted entries from the front of [=pending long animation frame entries=], and the second loop drains any immediately following non-rendering entries that were queued while awaiting presentation (stopping at the next unflushed painted entry). Together, these preserve FIFO reporting order.
 </div>
 
 ### Long Script Monitoring ### {#long-script-monitoring}
