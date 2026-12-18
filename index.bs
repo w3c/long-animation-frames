@@ -40,17 +40,12 @@ urlPrefix: https://w3c.github.io/performance-timeline/; spec: PERFORMANCE-TIMELI
     type: dfn; url: #dfn-availablefromtimeline; text: availableFromTimeline;
 urlPrefix: https://w3c.github.io/timing-entrytypes-registry/; spec: TIMING-ENTRYTYPES-REGISTRY;
     type: dfn; url: #dfn-should-add-entry; text: should add entry;
-urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
-    type: attribute; for: PaintTimingMixin; url: #dom-painttimingmixin-rendertime; text: renderTime;
 urlPrefix: https://w3c.github.io/hr-time/; spec: HR-TIME-2;
     type: typedef; url: #idl-def-domhighrestimestamp; text: DOMHighResTimeStamp;
     type: interface; url: #dfn-performance; text: Performance;
     type: attribute; for: Performance;
         text: now(); url: #dom-performance-now
     type: dfn; text: current high resolution time; url: #dfn-current-high-resolution-time;
-urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
-    type: dfn; url: #paint-timing-eligible; text: paint-timing eligible;
-    type: dfn; url: #flush-paint-timings; text: flush paint timings;
 urlPrefix: https://html.spec.whatwg.org/multipage/; spec: HTML;
     type: dfn; url: #event-loop; text: event loop;
     type: dfn; url: #event-loop-processing-model; text: event loop processing model;
