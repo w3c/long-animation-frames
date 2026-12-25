@@ -253,7 +253,7 @@ The {{PerformanceLongAnimationFrameTiming/scripts}} attribute's getter step is t
         readonly attribute ScriptInvokerType invokerType;
         readonly attribute DOMString invoker;
         readonly attribute DOMHighResTimeStamp executionStart;
-        readonly attribute DOMString sourceURL;
+        readonly attribute USVString sourceURL;
         readonly attribute DOMString sourceFunctionName;
         readonly attribute long long sourceCharPosition;
         readonly attribute long long sourceLine;
