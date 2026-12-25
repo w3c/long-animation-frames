@@ -459,7 +459,7 @@ Exposing the original source URL avoids revealing where a cross-origin script wa
 Report Long Animation Frames {#loaf-processing-model}
 ------------------------------------------
 
-### Long Animation Frame Monitoring {#loaf-monitoring}
+### Long Animation Frame Monitoring ### {#loaf-monitoring}
 
 <div algorithm="Accessing the frame timing info">
     To get the <dfn>nearest same-origin root</dfn> for a {{Document}} |document|:
@@ -957,8 +957,8 @@ Monkey-patches to the HTML standard {#html-monkey-patches}
 ----------------------------------------------------------
 <div algorithm="Monkey patch to HostLoadImportedModule">
 In <a href="https://html.spec.whatwg.org/multipage/webappapis.html#hostloadimportedmodule">HostLoadImportedModule</a>,
-in the |onSingleFetchComplete| algorithm given |moduleScript|, insert the following step before performing `FinishLoadingImportedModule`:
-    1. If |completion| is a normal completion and |loadState| is undefined, then [=record module script execution start time=] given |moduleScript|.
+in the <var ignore>onSingleFetchComplete</var> algorithm given |moduleScript|, insert the following step before performing `FinishLoadingImportedModule`:
+    1. If <var ignore>completion</var> is a normal completion and |loadState| is undefined, then [=record module script execution start time=] given |moduleScript|.
 
 Note: When |loadState| is undefined, the module fetch was initiated by a dynamic `import()` call rather than a static module script graph fetch. Calling [=record module script execution start time=] before `FinishLoadingImportedModule` opens the "`module-script`" entry point before `ContinueDynamicImport` evaluates the module in the subsequent [=perform a microtask checkpoint|microtask checkpoint=].
 </div>
