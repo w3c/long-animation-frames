@@ -608,10 +608,10 @@ Report Long Animation Frames {#loaf-processing-model}
             : |scriptWindow| is |entryWindow|
             :: {{ScriptWindowAttribution/self}}
 
-            : |entryWindow|'s [=associated Document=]'s [=node navigable=]'s [=ancestor navigables=] [=list/contains=] |scriptWindow|'s [=associated Document=]'s [=node navigable=]
+            : |entryWindow|'s [=associated Document=]'s [=ancestor navigables=] [=list/contains=] |scriptWindow|'s [=associated Document=]'s [=node navigable=]
             :: {{ScriptWindowAttribution/ancestor}}
 
-            : |scriptWindow|'s [=associated Document=]'s [=node navigable=]'s [=ancestor navigables=] [=list/contains=] |entryWindow|'s [=associated Document=]'s [=node navigable=]
+            : |scriptWindow|'s [=associated Document=]'s [=ancestor navigables=] [=list/contains=] |entryWindow|'s [=associated Document=]'s [=node navigable=]
             :: {{ScriptWindowAttribution/descendant}}
 
             : |entryWindow|'s [=associated Document=]'s [=node navigable=]'s [=navigable/top-level traversable=] is |scriptWindow|'s [=associated Document=]'s [=node navigable=]'s [=navigable/top-level traversable=]
