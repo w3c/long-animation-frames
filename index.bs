@@ -684,8 +684,8 @@ Report Long Animation Frames {#loaf-processing-model}
             1. Set |scriptTimingInfo|'s [=script timing info/invoker name=] to |target|'s {{Node/nodeName}}.
             1. If |target| is an {{Element}}, then:
                 1. Set |scriptTimingInfo|'s [=script timing info/event target element id=] to |target|'s [=Element/id=].
-                1. Let |srcAttr| be the result of [=get an attribute by name|getting an attribute value by name=] "`src`" and |target|.
-                1. If |srcAttr| is not null, then set |scriptTimingInfo|'s [=script timing info/event target element src attribute=] to |srcAttr|.
+                1. Let |srcAttr| be the result of [=get an attribute by name|getting an attribute by name=] "`src`" and |target|.
+                1. If |srcAttr| is not null, then set |scriptTimingInfo|'s [=script timing info/event target element src attribute=] to |srcAttr|'s [=Attr/value=].
         1. Else, set |scriptTimingInfo|'s [=script timing info/invoker name=] to |target|'s [=interface=]'s [=identifier=].
         1. [=Apply source location=] to |scriptTimingInfo| given |listener|'s [=event listener/callback=].
         1. If |event| is a {{UIEvent}}, and |frameTimingInfo|'s [=frame timing info/first ui event timestamp=] is null,
