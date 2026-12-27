@@ -138,7 +138,7 @@ use them to expose additional information about the rendering phase itself, such
 Long Animation Frame Timing {#sec-loaf-timing}
 =======================================
 
-A <dfn export>long animation frame</dfn> refers to any of the following occurrences whose duration exceeds 50ms:
+A <dfn export>long animation frame</dfn> refers to any of the following occurrences whose duration is at least 50ms:
 
 * A [=task=], after which updating the rendering is not necessary.
 
