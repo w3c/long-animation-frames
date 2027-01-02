@@ -107,7 +107,7 @@ Usage Example {#example}
 <pre class="example highlight">
     const observer = new PerformanceObserver(function(list) {
         for (const entry of list.getEntries()) {
-            // Process long task notifications:
+            // Process long animation frame notifications:
             // report back for analytics and monitoring
             // ...
         }
@@ -125,7 +125,7 @@ Long Animation Frames vs. Long Tasks {#loaf-vs-longtasks}
 While both [=long tasks=] and long animation frames measure congestion and jank, long animation frames
 provide information that has a better correlation with how users perceive this type of congestion.
 That's because long animation frames measure a sequence that begins when the main thread is idle,
-and end when the frame either renders or the user agents decides there is nothing to render.
+and end when the frame either renders or the user agent decides there is nothing to render.
 
 The [=task=] term is somewhat of an implementation detail, and the long animation frame addition
 attempts to remedy that by introducing a more user-centric metric of the same phenomenon of main
